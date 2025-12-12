@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quiz App - A gamified quiz application with multiple categories and difficulty levels">
+    <meta name="author" content="John Lhoel">
+    <title>Quiz App - My Creation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <div class="logo-svg">
+                <svg viewBox="0 0 100 100" width="120" height="120">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <text x="50" y="60" text-anchor="middle" font-size="40" font-weight="bold" fill="currentColor">Q</text>
+                </svg>
+            </div>
+            <h1>Quiz App</h1>
+            <p class="subtitle">My creation — John Lhoel</p>
+            <div class="loading-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+        <header class="app-header">
+            <h1>Quiz Master</h1>
+            <div class="header-controls">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="help-btn" class="icon-btn" aria-label="Help">?</button>
+            </div>
+        </header>
+
+        <main class="start-content">
+            <section class="profile-section">
+                <h2>Select Profile</h2>
+                <div class="profile-controls">
+                    <select id="profile-select" aria-label="Select profile">
+                        <option value="">Guest Mode</option>
+                    </select>
+                    <button id="new-profile-btn" class="btn-secondary">New Profile</button>
+                </div>
+            </section>
+
+            <section class="category-section">
+                <h2>Select Categories</h2>
+                <div id="category-checkboxes" class="checkbox-group"></div>
+            </section>
+
+            <section class="settings-section">
+                <h2>Quiz Settings</h2>
+                <div class="setting-row">
+                    <label for="question-count">Number of Questions:</label>
+                    <select id="question-count">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50" selected>50</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <label for="timer-setting">Timer per Question:</label>
+                    <select id="timer-setting">
+                        <option value="15">15 seconds</option>
+                        <option value="20" selected>20 seconds</option>
+                        <option value="30">30 seconds</option>
+                    </select>
+                </div>
+            </section>
+
+            <button id="start-quiz-btn" class="btn-primary">Start Quiz</button>
+            
+            <div class="navigation-links">
+                <button id="view-leaderboard-btn" class="btn-link">Leaderboard</button>
+                <button id="view-stats-btn" class="btn-link">Statistics</button>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>My creation — John Lhoel</p>
+        </footer>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="screen">
+        <header class="quiz-header">
+            <div class="quiz-info">
+                <span id="question-counter">Question 1 of 10</span>
+                <span id="score-display">Score: 0</span>
+            </div>
+            <button id="pause-btn" class="icon-btn" aria-label="Pause quiz">⏸</button>
+        </header>
+
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <main class="quiz-content">
+            <div class="timer-container">
+                <svg class="timer-circle" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" class="timer-bg"/>
+                    <circle cx="50" cy="50" r="45" class="timer-progress" id="timer-progress"/>
+                </svg>
+                <span id="timer-text" class="timer-text">20</span>
+            </div>
+
+            <div id="question-container" class="question-container">
+                <h2 id="question-text" class="question-text"></h2>
+                <div id="options-container" class="options-container"></div>
+            </div>
+
+            <div id="feedback-container" class="feedback-container hidden">
+                <p id="feedback-text"></p>
+                <p id="explanation-text" class="explanation"></p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+        <header class="app-header">
+            <h1>Quiz Complete!</h1>
+        </header>
+
+        <main class="results-content">
+            <div class="results-summary">
+                <div class="result-card">
+                    <h3>Your Score</h3>
+                    <p class="big-number" id="final-score">0</p>
+                    <p id="final-percentage">0%</p>
+                </div>
+                <div class="result-card">
+                    <h3>Time Taken</h3>
+                    <p class="big-number" id="final-time">0:00</p>
+                </div>
+                <div class="result-card">
+                    <h3>Accuracy</h3>
+                    <p class="big-number" id="final-accuracy">0%</p>
+                </div>
+            </div>
+
+            <div id="category-breakdown" class="category-breakdown"></div>
+
+            <div id="achievement-earned" class="achievement-notification hidden">
+                <h3>🏆 Achievement Unlocked!</h3>
+                <p id="achievement-text"></p>
+            </div>
+
+            <div class="results-actions">
+                <button id="save-score-btn" class="btn-primary">Save to Leaderboard</button>
+                <button id="retry-btn" class="btn-secondary">Play Again</button>
+                <button id="home-btn" class="btn-secondary">Home</button>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>My creation — John Lhoel</p>
+        </footer>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboard-screen" class="screen">
+        <header class="app-header">
+            <h1>Leaderboard</h1>
+            <button id="close-leaderboard-btn" class="icon-btn">✕</button>
+        </header>
+
+        <main class="leaderboard-content">
+            <div class="leaderboard-controls">
+                <select id="leaderboard-profile-filter" aria-label="Filter by profile">
+                    <option value="all">All Profiles</option>
+                </select>
+                <button id="export-data-btn" class="btn-secondary">Export Data</button>
+                <button id="import-data-btn" class="btn-secondary">Import Data</button>
+                <input type="file" id="import-file-input" accept=".json" hidden>
+            </div>
+
+            <div id="leaderboard-table-container" class="leaderboard-table-container">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Score</th>
+                            <th>Time</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-tbody"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>My creation — John Lhoel</p>
+        </footer>
+    </div>
+
+    <!-- Statistics Screen -->
+    <div id="stats-screen" class="screen">
+        <header class="app-header">
+            <h1>Statistics</h1>
+            <button id="close-stats-btn" class="icon-btn">✕</button>
+        </header>
+
+        <main class="stats-content">
+            <div class="stats-profile-select">
+                <label for="stats-profile-filter">Profile:</label>
+                <select id="stats-profile-filter" aria-label="Select profile for statistics">
+                    <option value="">All Profiles</option>
+                </select>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Games</h3>
+                    <p class="stat-value" id="stat-games">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Best Score</h3>
+                    <p class="stat-value" id="stat-best">0%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Score</h3>
+                    <p class="stat-value" id="stat-avg">0%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Time</h3>
+                    <p class="stat-value" id="stat-time">0:00</p>
+                </div>
+            </div>
+
+            <section class="category-stats">
+                <h2>Category Performance</h2>
+                <div id="category-stats-container"></div>
+            </section>
+
+            <section class="achievements-section">
+                <h2>Achievements</h2>
+                <div id="achievements-container" class="achievements-grid"></div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>My creation — John Lhoel</p>
+        </footer>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>How to Play</h2>
+                <button id="close-help-btn" class="icon-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <h3>Getting Started</h3>
+                <p>1. Create a profile or play as a guest</p>
+                <p>2. Select one or more categories</p>
+                <p>3. Choose number of questions and timer settings</p>
+                <p>4. Click "Start Quiz" to begin</p>
+                
+                <h3>During the Quiz</h3>
+                <p>• Answer questions before the timer runs out</p>
+                <p>• Each correct answer adds to your score</p>
+                <p>• Click an option to submit your answer</p>
+                <p>• You can pause the quiz at any time</p>
+                
+                <h3>After the Quiz</h3>
+                <p>• View your results and category breakdown</p>
+                <p>• Save your score to the leaderboard</p>
+                <p>• Track your progress in Statistics</p>
+                <p>• Earn achievements for milestones</p>
+                
+                <h3>Features</h3>
+                <p>• Multiple profiles with separate stats</p>
+                <p>• Dark/Light theme toggle</p>
+                <p>• Export/Import your data</p>
+                <p>• Question history tracking</p>
+            </div>
+            <div class="modal-footer">
+                <button id="help-ok-btn" class="btn-primary">Got it!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Profile Modal -->
+    <div id="new-profile-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Profile</h2>
+                <button id="close-new-profile-btn" class="icon-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <label for="new-profile-name">Profile Name:</label>
+                <input type="text" id="new-profile-name" maxlength="20" placeholder="Enter your name" aria-label="Profile name">
+                <p class="error-message hidden" id="profile-error"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-profile-btn" class="btn-secondary">Cancel</button>
+                <button id="create-profile-btn" class="btn-primary">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Quiz Paused</h2>
+            </div>
+            <div class="modal-body">
+                <p>Take a break! Your progress is saved.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="quit-quiz-btn" class="btn-secondary">Quit Quiz</button>
+                <button id="resume-btn" class="btn-primary">Resume</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
