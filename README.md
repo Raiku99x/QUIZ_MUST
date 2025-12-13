@@ -261,7 +261,7 @@ Potential features for future versions:
 ---
 
 **Version:** 1.11.8 
-**Last Updated:** December 2024  
+**Last Updated:** December 2025  
 **Status:** ✅ Active and Maintained
 
 ---
