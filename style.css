@@ -64,15 +64,15 @@ body {
 }
 
 /* Splash Screen - Show by default */
-#splash-screen {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+.splash-screen {
     background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
 }
 
-#splash-screen.active {
-    display: flex;
+.splash-screen.active {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
 }
 
 .splash-content {
